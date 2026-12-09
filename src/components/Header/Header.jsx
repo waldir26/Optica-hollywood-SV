@@ -23,7 +23,7 @@ export default function Header({
           <img src="/logo.png" alt="Hollywood Óptica" className="header-logo" />
         </button>
 
-        <nav className="desktop-nav" aria-label="Navegación de escritorio">
+        <nav className="desktop-nav" aria-label="Navegación principal">
           {NAV_TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -37,12 +37,12 @@ export default function Header({
           ))}
         </nav>
 
-        <div className="header-actions">
+        <div className="header-controls">
           <button
             type="button"
-            className="theme-toggle-btn"
+            className="theme-btn"
             onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'}
             title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
           >
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
