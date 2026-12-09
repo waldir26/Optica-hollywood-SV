@@ -1,37 +1,41 @@
-import { ImagePlus, MessageCircle, ArrowDown } from 'lucide-react';
+import { ArrowDown, MessageCircle } from 'lucide-react';
 import { buildWhatsAppLink } from '../../lib/businessHelpers';
 import './HeroSection.css';
 
 const DEFAULT_WHATSAPP = '50363114047';
 
-export default function HeroSection({ whatsappNumber, onExploreCatalog }) {
+export default function HeroSection({
+  whatsappNumber,
+  heroImageUrl,
+  onExploreCatalog,
+}) {
   const waHref = buildWhatsAppLink(
     whatsappNumber || DEFAULT_WHATSAPP,
     'Hola Hollywood Óptica, me gustaría consultar por aros, lentes o agendar evaluación visual.'
   );
 
   return (
-    <section className="hero-section" aria-label="Presentación de Hollywood Óptica">
-      <div className="hero-grid">
-        <div className="hero-content">
-          <span className="hero-eyebrow">Hollywood Óptica</span>
+    <section className="hero-band" aria-label="Presentación de Hollywood Óptica">
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <span className="hero-kicker">Hollywood Óptica</span>
 
-          <h1 className="hero-title">
-            Precisión visual y estilo <span className="accent">a tu medida</span>
+          <h1 className="hero-headline">
+            Mirada clara, <em>estilo</em> con carácter
           </h1>
 
-          <p className="hero-description">
+          <p className="hero-lead">
             Aros oftálmicos, lentes de sol, lentes de contacto y atención optométrica
-            pensada para acompañarte todos los días.
+            cuidada en cada detalle para tu día a día.
           </p>
 
-          <div className="hero-actions">
+          <div className="hero-cta-group">
             <button
               type="button"
-              className="hero-btn-primary"
+              className="hero-primary-btn"
               onClick={onExploreCatalog}
             >
-              <span>Ver catálogo</span>
+              <span>Explorar catálogo</span>
               <ArrowDown size={16} />
             </button>
 
@@ -39,18 +43,22 @@ export default function HeroSection({ whatsappNumber, onExploreCatalog }) {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-btn-secondary"
+              className="hero-secondary-link"
             >
               <MessageCircle size={16} />
-              <span>Consultar por WhatsApp</span>
+              <span>Escribir por WhatsApp</span>
             </a>
           </div>
         </div>
 
-        <div className="hero-media-slot" aria-label="Espacio reservado para imagen principal">
-          <ImagePlus size={28} color="var(--gold-primary)" />
-          <strong>Espacio reservado para imagen del Hero</strong>
-          <span>Aquí colocaremos tu fotografía principal de Hollywood Óptica</span>
+        <div className="hero-visual-area">
+          {heroImageUrl && (
+            <img
+              src={heroImageUrl}
+              alt="Hollywood Óptica"
+              className="hero-visual-image"
+            />
+          )}
         </div>
       </div>
     </section>
