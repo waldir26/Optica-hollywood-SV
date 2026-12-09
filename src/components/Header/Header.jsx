@@ -1,5 +1,5 @@
-import { isOpticsOpen } from '../lib/businessHelpers';
-import { NAV_TABS } from '../constants/navigation';
+import { isOpticsOpen } from '../../lib/businessHelpers';
+import { NAV_TABS } from '../../constants/navigation';
 import './Header.css';
 
 export default function Header({ businessInfo, activeTab, onSelectTab }) {
@@ -8,7 +8,11 @@ export default function Header({ businessInfo, activeTab, onSelectTab }) {
   return (
     <header className="app-header">
       <div className="header-inner">
-        <button type="button" onClick={() => onSelectTab('catalogo')} aria-label="Inicio Hollywood Óptica">
+        <button
+          type="button"
+          onClick={() => onSelectTab('catalogo')}
+          aria-label="Inicio Hollywood Óptica"
+        >
           <img src="/logo.png" alt="Hollywood Óptica" className="header-logo" />
         </button>
 
