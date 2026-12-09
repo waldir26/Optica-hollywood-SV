@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import Header from './components/Header/Header';
 import BottomNav from './components/BottomNav/BottomNav';
+import HeroSection from './sections/HeroSection/HeroSection';
 import CatalogSection from './sections/CatalogSection/CatalogSection';
 import FrameGuideSection from './sections/FrameGuideSection/FrameGuideSection';
 import OptometristSection from './sections/OptometristSection/OptometristSection';
@@ -48,6 +49,13 @@ export default function App() {
     setActiveTab('catalogo');
   }
 
+  function scrollToCatalog() {
+    const el = document.getElementById('catalogo-secciones');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   return (
     <div className="app-shell">
       <Header
@@ -60,11 +68,19 @@ export default function App() {
 
       <main>
         {activeTab === 'catalogo' && (
-          <CatalogSection
-            selectedFrameTypeId={selectedFrameTypeId}
-            onClearFrameTypeFilter={handleFrameTypeFilterChange}
-            onSelectProduct={(product) => setSelectedProduct(product)}
-          />
+          <>
+            <HeroSection
+              whatsappNumber={businessInfo?.whatsapp_number}
+              onExploreCatalog={scrollToCatalog}
+            />
+            <div id="catalogo-secciones">
+              <CatalogSection
+                selectedFrameTypeId={selectedFrameTypeId}
+                onClearFrameTypeFilter={handleFrameTypeFilterChange}
+                onSelectProduct={(product) => setSelectedProduct(product)}
+              />
+            </div>
+          </>
         )}
 
         {activeTab === 'aros' && (
@@ -80,8 +96,8 @@ export default function App() {
         )}
 
         {activeTab === 'local' && (
-          <div className="section-container">
-            <h2 className="section-title">
+          <div className="page-container">
+            <h2 className="section-heading">
               Nuestra <span className="accent">Óptica y Servicios</span>
             </h2>
           </div>
