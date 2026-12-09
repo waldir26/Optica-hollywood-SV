@@ -1,61 +1,66 @@
 :root,
 [data-theme='dark'] {
-    --bg-page: #0a0a0d;
-    --bg-surface: #121217;
-    --bg-surface-elevated: #1a1a22;
+    --bg-page: #0b0b0e;
+    --bg-hero: #111116;
+    --bg-surface: #14141a;
+    --bg-surface-elevated: #1c1c24;
     --bg-card-light: #ffffff;
 
     --gold-primary: #d4af37;
     --gold-light: #f0d36a;
     --gold-dark: #9c7914;
-    --gold-tint: rgba(212, 175, 55, 0.14);
+    --gold-tint: rgba(212, 175, 55, 0.12);
 
-    --text-primary: #f5f5f7;
-    --text-secondary: #a1a1aa;
+    --text-primary: #f5f4f0;
+    --text-secondary: #a6a5ad;
     --text-on-gold: #111115;
-    --text-dark: #111115;
+    --text-dark: #141418;
 
     --status-open: #22c55e;
     --status-closed: #ef4444;
     --whatsapp-green: #25d366;
 
-    --border-subtle: rgba(255, 255, 255, 0.09);
-    --border-gold: rgba(212, 175, 55, 0.36);
+    --border-subtle: rgba(245, 244, 240, 0.1);
+    --border-gold: rgba(212, 175, 55, 0.35);
 
-    --header-bg: rgba(10, 10, 13, 0.92);
-    --bottom-nav-bg: rgba(18, 18, 23, 0.96);
-    --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    --header-bg: rgba(11, 11, 14, 0.9);
+    --bottom-nav-bg: rgba(18, 18, 24, 0.96);
+    --card-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
 
-    --header-height: 64px;
+    --header-height: 68px;
     --bottom-nav-height: 66px;
 }
 
 [data-theme='light'] {
-    --bg-page: #f8f7f3;
+    --bg-page: #faf9f6;
+    --bg-hero: #f3f1ec;
     --bg-surface: #ffffff;
-    --bg-surface-elevated: #f1efe8;
+    --bg-surface-elevated: #f2efe8;
     --bg-card-light: #ffffff;
 
-    --gold-primary: #b68914;
+    --gold-primary: #b58914;
     --gold-light: #d4af37;
     --gold-dark: #876308;
-    --gold-tint: rgba(182, 137, 20, 0.12);
+    --gold-tint: rgba(181, 137, 20, 0.1);
 
-    --text-primary: #141418;
-    --text-secondary: #52525b;
+    --text-primary: #151518;
+    --text-secondary: #5a5961;
     --text-on-gold: #ffffff;
-    --text-dark: #141418;
+    --text-dark: #151518;
 
-    --border-subtle: rgba(20, 20, 24, 0.1);
-    --border-gold: rgba(182, 137, 20, 0.38);
+    --border-subtle: rgba(21, 21, 24, 0.1);
+    --border-gold: rgba(181, 137, 20, 0.35);
 
-    --header-bg: rgba(248, 247, 243, 0.94);
+    --header-bg: rgba(250, 249, 246, 0.92);
     --bottom-nav-bg: rgba(255, 255, 255, 0.97);
-    --card-shadow: 0 10px 24px rgba(20, 20, 24, 0.08);
+    --card-shadow: 0 12px 28px rgba(21, 21, 24, 0.07);
 }
