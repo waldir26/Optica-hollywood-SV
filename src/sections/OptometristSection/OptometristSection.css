@@ -1,0 +1,134 @@
+.optometrist-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.optometrist-profile-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.optometrist-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.optometrist-avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold-primary);
+    background: var(--bg-surface-elevated);
+    flex-shrink: 0;
+}
+
+.optometrist-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gold-primary);
+    margin-bottom: 4px;
+}
+
+.optometrist-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-light);
+    line-height: 1.25;
+}
+
+.optometrist-license {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.optometrist-bio {
+    font-size: 0.9rem;
+    color: #e4e4e7;
+    line-height: 1.55;
+}
+
+.optometrist-cta-btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    background: var(--gold-primary);
+    color: var(--text-dark);
+    font-size: 0.92rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: filter 0.2s ease;
+}
+
+.optometrist-cta-btn:hover {
+    filter: brightness(1.06);
+}
+
+/* Tarjeta de video de presentación */
+.optometrist-video-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.video-card-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.video-duration-pill {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--gold-subtle);
+    color: var(--gold-light);
+    border: 1px solid var(--border-gold);
+}
+
+.optometrist-video-player {
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: #000000;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+@media (min-width: 768px) {
+    .optometrist-layout.has-video {
+        grid-template-columns: 1.1fr 1fr;
+        align-items: start;
+    }
+
+    .optometrist-avatar {
+        width: 96px;
+        height: 96px;
+    }
+}

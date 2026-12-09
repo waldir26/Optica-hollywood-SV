@@ -4,6 +4,7 @@ import Header from './components/Header/Header';
 import BottomNav from './components/BottomNav/BottomNav';
 import CatalogSection from './sections/CatalogSection/CatalogSection';
 import FrameGuideSection from './sections/FrameGuideSection/FrameGuideSection';
+import OptometristSection from './sections/OptometristSection/OptometristSection';
 import ProductDetailModal from './components/ProductDetailModal/ProductDetailModal';
 
 export default function App() {
@@ -57,11 +58,9 @@ export default function App() {
         )}
 
         {activeTab === 'optometrista' && (
-          <div className="section-container">
-            <h2 className="section-title">
-              Conoce a tu <span className="accent">Optometrista</span>
-            </h2>
-          </div>
+          <OptometristSection
+            whatsappNumber={businessInfo?.whatsapp_number}
+          />
         )}
 
         {activeTab === 'local' && (
