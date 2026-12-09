@@ -1,8 +1,15 @@
+import { Sun, Moon } from 'lucide-react';
 import { isOpticsOpen } from '../../lib/businessHelpers';
 import { NAV_TABS } from '../../constants/navigation';
 import './Header.css';
 
-export default function Header({ businessInfo, activeTab, onSelectTab }) {
+export default function Header({
+  businessInfo,
+  activeTab,
+  onSelectTab,
+  theme,
+  onToggleTheme,
+}) {
   const openStatus = isOpticsOpen(businessInfo?.schedules);
 
   return (
@@ -30,12 +37,24 @@ export default function Header({ businessInfo, activeTab, onSelectTab }) {
           ))}
         </nav>
 
-        {openStatus !== null && (
-          <div className={`status-badge ${openStatus ? 'open' : 'closed'}`}>
-            <span className="status-dot" />
-            <span>{openStatus ? 'Abierto ahora' : 'Cerrado'}</span>
-          </div>
-        )}
+        <div className="header-actions">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+
+          {openStatus !== null && (
+            <div className={`status-badge ${openStatus ? 'open' : 'closed'}`}>
+              <span className="status-dot" />
+              <span>{openStatus ? 'Abierto' : 'Cerrado'}</span>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

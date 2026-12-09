@@ -1,36 +1,59 @@
-:root {
-    /* Fondos oscuros elegantes (estilo Hollywood Óptica) */
-    --bg-app: #0d0d10;
-    --bg-surface: #16161b;
-    --bg-surface-elevated: #1f1f27;
+:root,
+[data-theme='dark'] {
+    --bg-app: #0c0c0f;
+    --bg-surface: #141419;
+    --bg-surface-elevated: #1c1c24;
     --bg-card-light: #ffffff;
 
-    /* Dorados inspirados en el logo */
     --gold-primary: #d4af37;
-    --gold-light: #f3d778;
-    --gold-dark: #a6821c;
-    --gold-subtle: rgba(212, 175, 55, 0.14);
+    --gold-light: #f0d36a;
+    --gold-dark: #9e7b16;
+    --gold-subtle: rgba(212, 175, 55, 0.12);
 
-    /* Textos */
-    --text-light: #f5f5f7;
-    --text-muted: #a1a1aa;
-    --text-dark: #121216;
+    --text-light: #f4f4f6;
+    --text-muted: #9ca3af;
+    --text-dark: #111115;
 
-    /* Estados y acciones */
     --status-open: #22c55e;
     --status-closed: #ef4444;
-    --status-warning: #f59e0b;
     --whatsapp-green: #25d366;
 
-    /* Bordes, radios y medidas */
-    --border-dark: rgba(255, 255, 255, 0.08);
+    --border-dark: rgba(255, 255, 255, 0.09);
     --border-gold: rgba(212, 175, 55, 0.35);
+    --header-bg: rgba(12, 12, 15, 0.92);
+    --bottom-nav-bg: rgba(20, 20, 25, 0.96);
+    --outer-backdrop: #070709;
+    --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+
     --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
 
     --header-height: 64px;
     --bottom-nav-height: 68px;
     --max-app-width: 540px;
     --max-desktop-width: 1180px;
+}
+
+[data-theme='light'] {
+    --bg-app: #f7f6f2;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #efede6;
+    --bg-card-light: #ffffff;
+
+    --gold-primary: #b88b14;
+    --gold-light: #d4af37;
+    --gold-dark: #8a6509;
+    --gold-subtle: rgba(184, 139, 20, 0.12);
+
+    --text-light: #141418;
+    --text-muted: #57534e;
+    --text-dark: #141418;
+
+    --border-dark: rgba(20, 20, 24, 0.1);
+    --border-gold: rgba(184, 139, 20, 0.35);
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --bottom-nav-bg: rgba(255, 255, 255, 0.97);
+    --outer-backdrop: #eceae3;
+    --card-shadow: 0 10px 24px rgba(20, 20, 24, 0.08);
 }

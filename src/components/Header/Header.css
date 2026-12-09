@@ -4,7 +4,7 @@
     left: 0;
     width: 100%;
     height: var(--header-height);
-    background: rgba(13, 13, 16, 0.94);
+    background: var(--header-bg);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-gold);
     z-index: 100;
@@ -14,16 +14,40 @@
     max-width: var(--max-app-width);
     height: 100%;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
 }
 
 .header-logo {
-    height: 44px;
+    height: 42px;
     width: auto;
     object-fit: contain;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--bg-surface-elevated);
+    color: var(--gold-primary);
+    border: 1px solid var(--border-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+    border-color: var(--border-gold);
 }
 
 .desktop-nav {
@@ -34,12 +58,13 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 11px;
+    padding: 5px 10px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     background: var(--bg-surface-elevated);
     border: 1px solid var(--border-dark);
+    white-space: nowrap;
 }
 
 .status-dot {
@@ -76,17 +101,17 @@
     .desktop-nav {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
     }
 
     .desktop-nav-btn {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         padding: 8px 14px;
         border-radius: 999px;
         color: var(--text-muted);
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         font-weight: 500;
         transition: all 0.2s ease;
     }
@@ -97,13 +122,13 @@
     }
 
     .desktop-nav-btn.active {
-        color: var(--text-dark);
+        color: #111115;
         background: var(--gold-primary);
         font-weight: 700;
     }
 
     .desktop-nav-btn svg {
-        width: 17px;
-        height: 17px;
+        width: 16px;
+        height: 16px;
     }
 }

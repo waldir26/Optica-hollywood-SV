@@ -6,12 +6,27 @@ import './CatalogSection.css';
 
 const PAGE_SIZE = 8;
 
-const CATEGORIES = [
-  { id: 'all', label: 'Todos los modelos' },
+const GENDERS = [
+  { id: 'all', label: 'Todos' },
+  { id: 'hombre', label: 'Hombre' },
+  { id: 'mujer', label: 'Mujer' },
+  { id: 'ninos', label: 'Niñ@s' },
+  { id: 'unisex', label: 'Unisex' },
+];
+
+const CATALOG_SECTIONS = [
+  { id: 'all', label: 'Todo el Catálogo' },
   { id: 'aro_oftalmico', label: 'Aros Oftálmicos' },
   { id: 'lente_sol', label: 'Lentes de Sol' },
   { id: 'lente_contacto', label: 'Lentes de Contacto' },
   { id: 'accesorio', label: 'Accesorios' },
+];
+
+const CATEGORY_GROUPS = [
+  { id: 'aro_oftalmico', title: 'Aros', accent: 'Oftálmicos' },
+  { id: 'lente_sol', title: 'Lentes', accent: 'de Sol' },
+  { id: 'lente_contacto', title: 'Lentes', accent: 'de Contacto' },
+  { id: 'accesorio', title: 'Accesorios', accent: 'Ópticos' },
 ];
 
 export default function CatalogSection({
@@ -20,12 +35,11 @@ export default function CatalogSection({
   onSelectProduct,
 }) {
   const [brands, setBrands] = useState([]);
-  const [frameTypes, setFrameTypes] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const [selectedBrandId, setSelectedBrandId] = useState('all');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [activeSection, setActiveSection] = useState('all');
   const [selectedGender, setSelectedGender] = useState('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -33,17 +47,12 @@ export default function CatalogSection({
     async function loadCatalogData() {
       setLoading(true);
 
-      const [brandsRes, frameTypesRes, productsRes] = await Promise.all([
+      const [brandsRes, productsRes] = await Promise.all([
         supabase
           .from('brands')
           .select('*')
           .eq('is_active', true)
           .order('is_featured', { ascending: false })
-          .order('name', { ascending: true }),
-        supabase
-          .from('frame_types')
-          .select('*')
-          .eq('is_active', true)
           .order('name', { ascending: true }),
         supabase
           .from('products')
@@ -58,7 +67,6 @@ export default function CatalogSection({
       ]);
 
       if (brandsRes.data) setBrands(brandsRes.data);
-      if (frameTypesRes.data) setFrameTypes(frameTypesRes.data);
       if (productsRes.data) {
         const sortedProducts = productsRes.data.map((item) => ({
           ...item,
@@ -77,114 +85,158 @@ export default function CatalogSection({
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [selectedBrandId, selectedCategory, selectedGender, selectedFrameTypeId]);
+  }, [selectedBrandId, activeSection, selectedGender, selectedFrameTypeId]);
 
-  const filteredProducts = products.filter((item) => {
+  const baseFilteredProducts = products.filter((item) => {
     if (selectedBrandId !== 'all' && item.brand_id !== selectedBrandId) return false;
-    if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
     if (selectedGender !== 'all' && item.gender !== selectedGender) return false;
-    if (selectedFrameTypeId && selectedFrameTypeId !== 'all' && item.frame_type_id !== selectedFrameTypeId) {
+    if (
+      selectedFrameTypeId &&
+      selectedFrameTypeId !== 'all' &&
+      item.frame_type_id !== selectedFrameTypeId
+    ) {
       return false;
     }
     return true;
   });
 
-  const visibleProducts = filteredProducts.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredProducts.length;
+  const singleSectionProducts =
+    activeSection === 'all'
+      ? baseFilteredProducts
+      : baseFilteredProducts.filter((item) => item.category === activeSection);
+
+  const visibleSingleProducts = singleSectionProducts.slice(0, visibleCount);
+  const hasMoreSingle = visibleCount < singleSectionProducts.length;
 
   return (
     <section className="section-container">
+      {/* Navegación por secciones del catálogo */}
+      <div className="section-tabs-bar" role="tablist" aria-label="Secciones del catálogo">
+        {CATALOG_SECTIONS.map((sec) => (
+          <button
+            key={sec.id}
+            type="button"
+            className={`section-pill-btn ${activeSection === sec.id ? 'active' : ''}`}
+            onClick={() => {
+              setActiveSection(sec.id);
+              if (sec.id !== 'aro_oftalmico' && selectedFrameTypeId !== 'all') {
+                onClearFrameTypeFilter?.('all');
+              }
+            }}
+          >
+            {sec.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Carrusel de marcas */}
       <BrandCarousel
         brands={brands}
         selectedBrandId={selectedBrandId}
         onSelectBrand={setSelectedBrandId}
       />
 
-      <div className="filters-panel">
-        <div className="horizontal-scroll">
-          {CATEGORIES.map((cat) => (
+      {/* Sección dedicada de Géneros */}
+      <div className="gender-section">
+        <h3 className="section-title">
+          Sección por <span className="accent">Género</span>
+        </h3>
+        <div className="gender-grid">
+          {GENDERS.map((g) => (
             <button
-              key={cat.id}
+              key={g.id}
               type="button"
-              className={`filter-chip ${selectedCategory === cat.id ? 'active' : ''}`}
-              onClick={() => setSelectedCategory(cat.id)}
+              className={`gender-card-btn ${selectedGender === g.id ? 'active' : ''}`}
+              onClick={() => setSelectedGender(g.id)}
             >
-              {cat.label}
+              {g.label}
             </button>
           ))}
         </div>
-
-        <div className="secondary-filters-row">
-          <select
-            className="filter-select"
-            value={selectedGender}
-            onChange={(e) => setSelectedGender(e.target.value)}
-            aria-label="Filtrar por género"
-          >
-            <option value="all">Género: Todos</option>
-            <option value="hombre">Hombre</option>
-            <option value="mujer">Mujer</option>
-            <option value="ninos">Niñ@s</option>
-            <option value="unisex">Unisex</option>
-          </select>
-
-          <select
-            className="filter-select"
-            value={selectedFrameTypeId || 'all'}
-            onChange={(e) => {
-              const val = e.target.value;
-              if (val === 'all') {
-                onClearFrameTypeFilter?.();
-              } else {
-                onClearFrameTypeFilter?.(val);
-              }
-            }}
-            aria-label="Filtrar por tipo de aro"
-          >
-            <option value="all">Tipo de aro: Todos</option>
-            {frameTypes.map((ft) => (
-              <option key={ft.id} value={ft.id}>
-                {ft.name}
-              </option>
-            ))}
-          </select>
-        </div>
       </div>
-
-      <h2 className="section-title">
-        Catálogo <span className="accent">Disponible</span>
-      </h2>
 
       {loading ? (
         <div className="empty-catalog-box">Cargando catálogo de Hollywood Óptica...</div>
-      ) : visibleProducts.length === 0 ? (
-        <div className="empty-catalog-box">
-          No hay modelos que coincidan con los filtros seleccionados.
+      ) : activeSection === 'all' ? (
+        /* Vista dividida por secciones: Aros Oftálmicos, Lentes de Sol, Lentes de Contacto, Accesorios */
+        <div>
+          {CATEGORY_GROUPS.map((group) => {
+            const itemsInGroup = baseFilteredProducts.filter(
+              (item) => item.category === group.id
+            );
+
+            return (
+              <div key={group.id} className="category-group-section">
+                <div className="category-group-header">
+                  <h2 className="section-title" style={{ marginBottom: 0 }}>
+                    {group.title} <span className="accent">{group.accent}</span>
+                  </h2>
+                  <span className="category-group-count">
+                    {itemsInGroup.length} {itemsInGroup.length === 1 ? 'modelo' : 'modelos'}
+                  </span>
+                </div>
+
+                {itemsInGroup.length === 0 ? (
+                  <div className="empty-catalog-box">
+                    Sin modelos registrados en {group.title} {group.accent}.
+                  </div>
+                ) : (
+                  <div className="products-grid">
+                    {itemsInGroup.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        onSelectProduct={onSelectProduct}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       ) : (
-        <>
-          <div className="products-grid">
-            {visibleProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onSelectProduct={onSelectProduct}
-              />
-            ))}
+        /* Vista enfocada en una sola sección (Aros Oftálmicos, Lentes de Sol, Lentes de Contacto o Accesorios) */
+        <div>
+          <div className="category-group-header">
+            <h2 className="section-title" style={{ marginBottom: 0 }}>
+              {CATALOG_SECTIONS.find((s) => s.id === activeSection)?.label}
+            </h2>
+            <span className="category-group-count">
+              {singleSectionProducts.length} modelos
+            </span>
           </div>
 
-          {hasMore && (
-            <div className="load-more-wrap">
-              <button
-                type="button"
-                className="load-more-btn"
-                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-              >
-                Ver más modelos ({filteredProducts.length - visibleCount} restantes)
-              </button>
+          {visibleSingleProducts.length === 0 ? (
+            <div className="empty-catalog-box">
+              No hay modelos disponibles en esta sección con la selección actual.
             </div>
+          ) : (
+            <>
+              <div className="products-grid">
+                {visibleSingleProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onSelectProduct={onSelectProduct}
+                  />
+                ))}
+              </div>
+
+              {hasMoreSingle && (
+                <div className="load-more-wrap">
+                  <button
+                    type="button"
+                    className="load-more-btn"
+                    onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                  >
+                    Ver más ({singleSectionProducts.length - visibleCount} restantes)
+                  </button>
+                </div>
+              )}
+            </>
           )}
-        </>
+        </div>
       )}
     </section>
   );

@@ -7,23 +7,37 @@ import FrameGuideSection from './sections/FrameGuideSection/FrameGuideSection';
 import OptometristSection from './sections/OptometristSection/OptometristSection';
 import ProductDetailModal from './components/ProductDetailModal/ProductDetailModal';
 
+const THEME_STORAGE_KEY = 'hollywood_optica_theme';
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('catalogo');
   const [businessInfo, setBusinessInfo] = useState(null);
   const [selectedFrameTypeId, setSelectedFrameTypeId] = useState('all');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
 
   useEffect(() => {
     async function loadBusinessInfo() {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('business_info')
         .select('*')
         .limit(1)
-        .single();
-      if (data) setBusinessInfo(data);
+        .maybeSingle();
+      if (!error && data) setBusinessInfo(data);
     }
     loadBusinessInfo();
   }, []);
+
+  function handleToggleTheme() {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }
 
   function handleFrameTypeFilterChange(frameTypeId = 'all') {
     setSelectedFrameTypeId(frameTypeId);
@@ -40,6 +54,8 @@ export default function App() {
         businessInfo={businessInfo}
         activeTab={activeTab}
         onSelectTab={setActiveTab}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main>
