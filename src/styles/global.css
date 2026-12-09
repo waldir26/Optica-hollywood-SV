@@ -9,23 +9,21 @@
 
 html,
 body {
-    background-color: #070709;
+    background-color: var(--bg-app);
     color: var(--text-light);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.45;
     overflow-x: hidden;
 }
 
-/* Contenedor principal tipo App Móvil */
+/* En móvil: experiencia tipo app */
 .app-shell {
     min-height: 100vh;
-    max-width: var(--max-app-width);
-    margin: 0 auto;
+    width: 100%;
     background-color: var(--bg-app);
     position: relative;
     padding-top: var(--header-height);
     padding-bottom: calc(var(--bottom-nav-height) + 20px);
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
 }
 
 .section-container {
@@ -46,7 +44,6 @@ body {
     color: var(--gold-primary);
 }
 
-/* Utilidad para carruseles deslizables con el dedo */
 .horizontal-scroll {
     display: flex;
     gap: 12px;
@@ -70,4 +67,23 @@ button {
 img {
     display: block;
     max-width: 100%;
+}
+
+/* En PC / Escritorio (> 768px): web normal de ancho amplio */
+@media (min-width: 769px) {
+    .app-shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: calc(var(--header-height) + 16px);
+        padding-bottom: 40px;
+    }
+
+    .section-container {
+        padding: 20px 24px;
+    }
+
+    .section-title {
+        font-size: 1.45rem;
+        margin-bottom: 16px;
+    }
 }

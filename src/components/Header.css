@@ -1,0 +1,66 @@
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--max-app-width);
+    height: var(--header-height);
+    background: rgba(13, 13, 16, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 100;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-logo {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-dark);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-badge.open {
+    color: var(--status-open);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.status-badge.open .status-dot {
+    background-color: var(--status-open);
+    box-shadow: 0 0 8px var(--status-open);
+}
+
+.status-badge.closed {
+    color: var(--status-closed);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.status-badge.closed .status-dot {
+    background-color: var(--status-closed);
+}
