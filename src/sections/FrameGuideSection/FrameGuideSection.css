@@ -1,0 +1,108 @@
+.frame-guide-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.frame-guide-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.frame-guide-card:hover {
+    border-color: var(--border-gold);
+}
+
+.frame-guide-img-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.frame-guide-img-box img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.frame-guide-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.frame-guide-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--gold-primary);
+}
+
+.frame-guide-desc {
+    font-size: 0.85rem;
+    color: #e4e4e7;
+    line-height: 1.45;
+}
+
+.frame-guide-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 0.8rem;
+}
+
+.frame-meta-line {
+    color: var(--text-muted);
+}
+
+.frame-meta-line strong {
+    color: var(--text-light);
+}
+
+.frame-filter-cta {
+    margin-top: auto;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--gold-subtle);
+    color: var(--gold-light);
+    border: 1px solid var(--border-gold);
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.frame-filter-cta:hover {
+    background: var(--gold-primary);
+    color: var(--text-dark);
+}
+
+@media (min-width: 768px) {
+    .frame-guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+}
+
+@media (min-width: 1080px) {
+    .frame-guide-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

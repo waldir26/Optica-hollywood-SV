@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase';
 import Header from './components/Header/Header';
 import BottomNav from './components/BottomNav/BottomNav';
 import CatalogSection from './sections/CatalogSection/CatalogSection';
+import FrameGuideSection from './sections/FrameGuideSection/FrameGuideSection';
 import ProductDetailModal from './components/ProductDetailModal/ProductDetailModal';
 
 export default function App() {
@@ -27,6 +28,11 @@ export default function App() {
     setSelectedFrameTypeId(frameTypeId);
   }
 
+  function handleSelectFrameTypeFromGuide(frameTypeId) {
+    setSelectedFrameTypeId(frameTypeId);
+    setActiveTab('catalogo');
+  }
+
   return (
     <div className="app-shell">
       <Header
@@ -45,11 +51,9 @@ export default function App() {
         )}
 
         {activeTab === 'aros' && (
-          <div className="section-container">
-            <h2 className="section-title">
-              Guía de <span className="accent">Tipos de Aros</span>
-            </h2>
-          </div>
+          <FrameGuideSection
+            onSelectFrameTypeForCatalog={handleSelectFrameTypeFromGuide}
+          />
         )}
 
         {activeTab === 'optometrista' && (
