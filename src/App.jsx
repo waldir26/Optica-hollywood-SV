@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
+import CatalogSection from './sections/CatalogSection';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('catalogo');
   const [businessInfo, setBusinessInfo] = useState(null);
+  const [selectedFrameTypeId, setSelectedFrameTypeId] = useState('all');
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   useEffect(() => {
     async function loadBusinessInfo() {
@@ -19,6 +22,10 @@ export default function App() {
     loadBusinessInfo();
   }, []);
 
+  function handleFrameTypeFilterChange(frameTypeId = 'all') {
+    setSelectedFrameTypeId(frameTypeId);
+  }
+
   return (
     <div className="app-shell">
       <Header
@@ -29,11 +36,11 @@ export default function App() {
 
       <main>
         {activeTab === 'catalogo' && (
-          <div className="section-container">
-            <h2 className="section-title">
-              Catálogo <span className="accent">Hollywood Óptica</span>
-            </h2>
-          </div>
+          <CatalogSection
+            selectedFrameTypeId={selectedFrameTypeId}
+            onClearFrameTypeFilter={handleFrameTypeFilterChange}
+            onSelectProduct={(product) => setSelectedProduct(product)}
+          />
         )}
 
         {activeTab === 'aros' && (
