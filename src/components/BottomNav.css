@@ -35,3 +35,10 @@
     width: 21px;
     height: 21px;
 }
+
+/* En PC se oculta porque la navegación pasa al Header superior */
+@media (min-width: 768px) {
+    .bottom-nav {
+        display: none;
+    }
+}

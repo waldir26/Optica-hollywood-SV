@@ -21,7 +21,11 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Header businessInfo={businessInfo} />
+      <Header
+        businessInfo={businessInfo}
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+      />
 
       <main>
         {activeTab === 'catalogo' && (
