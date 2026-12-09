@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
-import Header from './components/Header';
-import BottomNav from './components/BottomNav';
-import CatalogSection from './sections/CatalogSection';
+import Header from './components/Header/Header';
+import BottomNav from './components/BottomNav/BottomNav';
+import CatalogSection from './sections/CatalogSection/CatalogSection';
+import ProductDetailModal from './components/ProductDetailModal/ProductDetailModal';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('catalogo');
@@ -69,6 +70,12 @@ export default function App() {
       </main>
 
       <BottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
+
+      <ProductDetailModal
+        product={selectedProduct}
+        whatsappNumber={businessInfo?.whatsapp_number}
+        onClose={() => setSelectedProduct(null)}
+      />
     </div>
   );
 }

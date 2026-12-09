@@ -1,4 +1,4 @@
-import { NAV_TABS } from '../constants/navigation';
+import { NAV_TABS } from '../../constants/navigation';
 import './BottomNav.css';
 
 export default function BottomNav({ activeTab, onSelectTab }) {
