@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import BrandCarousel from '../components/BrandCarousel';
-import ProductCard from '../components/ProductCard';
+import { supabase } from '../../lib/supabase';
+import BrandCarousel from '../../components/BrandCarousel/BrandCarousel';
+import ProductCard from '../../components/ProductCard/ProductCard';
 import './CatalogSection.css';
 
 const PAGE_SIZE = 8;
